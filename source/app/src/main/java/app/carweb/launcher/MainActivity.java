@@ -83,6 +83,7 @@ public class MainActivity extends Activity implements CarTyping.Host {
             })();
             """;
     private static final String DESKTOP_PAGE = "file:///android_asset/desktop.html";
+    private static final String ANDROID_AUTO = "com.google.android.projection.gearhead";
     private static final String STATE_URLS = "urls";
     private static final String STATE_TITLES = "titles";
     private static final String STATE_TAB = "tab";
@@ -790,7 +791,8 @@ public class MainActivity extends Activity implements CarTyping.Host {
             toast(getString(R.string.done));
         })));
         rows.add(row(R.string.terms_title, () -> showTerms(false)));
-        if (typing.isOnCarScreen()) rows.add(0, row(R.string.exit, this::finish));
+        rows.add(0, typing.isOnCarScreen() ? row(R.string.exit, this::finish)
+                : row(R.string.open_android_auto, this::openAndroidAuto));
         panel.show(R.string.menu, rows, 0, 0, null);
     }
 
@@ -842,6 +844,22 @@ public class MainActivity extends Activity implements CarTyping.Host {
     }
 
     /** The first time, the terms must be accepted before the app can be used. */
+    /** Phones hide Android Auto inside their settings. Without it, shows its Google Play page. */
+    private void openAndroidAuto() {
+        panel.hide();
+        Intent settings = new Intent(Intent.ACTION_APPLICATION_PREFERENCES).setPackage(ANDROID_AUTO);
+        Intent store = new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=" + ANDROID_AUTO));
+        for (Intent intent : List.of(settings, store)) {
+            try {
+                startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                return;
+            } catch (ActivityNotFoundException | SecurityException e) {
+                // Try the next one.
+            }
+        }
+        toast(getString(R.string.no_android_auto));
+    }
+
     private void showTerms(boolean mustAccept) {
         AlertDialog.Builder builder = new AlertDialog.Builder(this)
                 .setTitle(R.string.terms_title)

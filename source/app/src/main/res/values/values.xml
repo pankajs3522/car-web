@@ -24,6 +24,8 @@
     <string name="desktop_on">Desktop site is on for this tab</string>
     <string name="desktop_off">Desktop site is off for this tab</string>
     <string name="exit">Exit to Android Auto</string>
+    <string name="open_android_auto">Open Android Auto settings</string>
+    <string name="no_android_auto">Android Auto was not found on this phone.</string>
     <string name="new_tab">New tab</string>
     <string name="tiles">Your tiles</string>
     <string name="close">Close</string>

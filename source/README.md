@@ -46,8 +46,8 @@ Android Auto on phones with Android 15 or newer, and does not need root.
 1. Download the APK from this project's Releases page to your phone and open it. Android will ask you
    to allow installs from the app you opened it with.
 2. Open Car Web once on the phone and accept the safety notice.
-3. Open the Android Auto settings on the phone, tap **Version and permission info** 10 times and
-   choose **OK**.
+3. In Car Web on the phone, open the menu and choose **Open Android Auto settings**. Tap **Version
+   and permission info** 10 times and choose **OK**.
 4. Open the three-dot menu, choose **Developer settings** and turn on **Unknown sources**.
 5. Connect the phone to the car, park, and open **Car Web** from the car's app list.
 
@@ -73,6 +73,11 @@ No. It is only for use while parked. Never use it while driving.
 ### Does Car Web need root?
 No. You only need to allow the APK to be installed and turn on "Unknown sources" in Android Auto's
 developer settings.
+
+### Where is the Android Auto app on my phone?
+Most phones have no icon for it, because it is part of the phone's settings. In Car Web on the phone,
+open the menu and choose **Open Android Auto settings**. You can also search for "Android Auto" in
+your phone's settings.
 
 ### Why is Car Web not on Google Play?
 It is a personal project for direct installation. It uses the "game" app category so that Android
@@ -151,6 +156,16 @@ Built by **Pankaj Sharma** · [theencryptedone.com](https://theencryptedone.com)
 
 Copyright 2026 Pankaj Sharma. Released under the [Apache License 2.0](LICENSE).
 The software comes without any warranty.
+
+You may use, change and share Car Web, including in your own projects. If you share it or a modified
+version, the licence asks you to:
+
+- include a copy of the [LICENSE](LICENSE)
+- keep the copyright and credit lines in the source files
+- pass on the credits in the [NOTICE](NOTICE) file
+- say which files you changed
+
+This is only a summary. The [LICENSE](LICENSE) file has the full terms.
 
 Android and Android Auto are trademarks of Google LLC. Other names belong to their owners and are used
 only to describe what the app works with.
