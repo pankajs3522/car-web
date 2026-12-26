@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desktop sites</title>
+<style>
+  :root { color-scheme:dark; --bg:#101418; --panel:#222a32; --text:#f7f4ee; --dim:#b4bcc2; --amber:#f2b84b; }
+  * { box-sizing:border-box; margin:0; min-width:0; -webkit-tap-highlight-color:transparent; }
+  body { background:var(--bg); color:var(--text); font:20px/1.35 Roboto,system-ui,sans-serif; padding:16px 20px 24px;
+         display:grid; gap:14px; }
+  h1 { font-size:26px; font-weight:500; }
+  h2 { font-size:20px; font-weight:500; color:var(--dim); margin-top:6px; }
+  p { color:var(--dim); }
+  form { display:flex; gap:10px; }
+  button, input { font:inherit; font-size:22px; color:var(--text); border:0; border-radius:16px; min-height:64px;
+                  background:var(--panel); padding:0 20px; }
+  input { flex:1; }
+  input::placeholder { color:var(--dim); }
+  input:focus { outline:3px solid var(--amber); outline-offset:-3px; }
+  button { font-weight:500; }
+  button:active { filter:brightness(1.25); }
+  form button { background:var(--amber); color:#1b1405; }
+  #error { color:#ffb4a8; }
+  ul { list-style:none; padding:0; display:grid; gap:8px; }
+  li { display:flex; align-items:center; gap:10px; background:var(--panel); border-radius:16px; padding-left:20px; }
+  li span { flex:1; overflow:hidden; text-overflow:ellipsis; font-size:24px; }
+  li button { color:#ffb4a8; }
+  #recent { display:flex; flex-wrap:wrap; gap:10px; }
+  #recent button { border:2px solid #53606b; background:none; max-width:100%; overflow:hidden; text-overflow:ellipsis; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<h1>Desktop sites</h1>
+<p>These sites always open as they do on a computer. The desktop button on the bar still changes a single tab.</p>
+<form id="add">
+  <input id="site" aria-label="Website" placeholder="example.com" autocomplete="off" autocapitalize="off"
+         spellcheck="false" enterkeyhint="done">
+  <button>Add</button>
+</form>
+<p id="error" role="alert" hidden>Enter a website, such as example.com.</p>
+<h2 id="recentTitle" hidden>Recently visited. Tap one to add it.</h2>
+<div id="recent"></div>
+<h2>On the list</h2>
+<ul id="list"></ul>
+<p id="empty" hidden>No sites yet.</p>
+
+<script>
+const $ = id => document.getElementById(id);
+// The app listens for these addresses, but only from its own pages.
+const send = (action, site) => location.href = "carweb://desktop/" + action + "?site=" + encodeURIComponent(site);
+
+function button(text, action, label) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.textContent = text;
+  if (label) b.setAttribute("aria-label", label);
+  b.onclick = action;
+  return b;
+}
+
+// Called by the app with the current lists.
+function show(sites, recent) {
+  $("list").replaceChildren(...sites.map(site => {
+    const li = document.createElement("li"), name = document.createElement("span");
+    name.textContent = site;
+    li.append(name, button("Remove", () => send("remove", site), "Remove " + site));
+    return li;
+  }));
+  $("empty").hidden = sites.length > 0;
+  $("recentTitle").hidden = !recent.length;
+  $("recent").replaceChildren(...recent.map(site => button(site, () => send("add", site))));
+}
+
+$("add").onsubmit = e => {
+  e.preventDefault();
+  let host = null;
+  try {
+    const text = $("site").value.trim();
+    host = new URL(/^https?:\/\//i.test(text) ? text : "https://" + text).hostname;
+  } catch (x) {}
+  const ok = !!host && /^([a-z0-9-]+\.)+[a-z0-9-]+$/i.test(host);
+  $("error").hidden = ok;
+  if (!ok) return;
+  $("site").value = "";
+  $("site").blur();
+  send("add", host);
+};
+</script>
+</body>
+</html>

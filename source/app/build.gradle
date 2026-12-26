@@ -1,0 +1,44 @@
+plugins {
+    id "com.android.application"
+}
+
+// The signing key is kept outside the project so it is never published with the code.
+// Without it, the release build still works but the APK is unsigned.
+def signingFile = new File(System.getProperty("user.home"), "CarWebSigning/signing.properties")
+
+android {
+    namespace "app.carweb.launcher"
+    compileSdk 36
+
+    defaultConfig {
+        applicationId "app.carweb.launcher"
+        minSdk 35          // Android 15: first version that runs parked apps on Android Auto
+        targetSdk 36
+        versionCode 13
+        versionName "2.3"
+    }
+    signingConfigs {
+        if (signingFile.exists()) {
+            def key = new Properties()
+            signingFile.withInputStream { key.load(it) }
+            release {
+                storeFile new File(signingFile.parentFile, key.getProperty("storeFile"))
+                storePassword key.getProperty("storePassword")
+                keyAlias key.getProperty("keyAlias")
+                keyPassword key.getProperty("storePassword")
+            }
+        }
+    }
+    buildTypes {
+        debug {
+            applicationIdSuffix ".debug" // can be installed next to the released app
+        }
+        release {
+            signingConfig signingConfigs.findByName("release")
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
