@@ -1,3 +1,4 @@
+// Originally written by Pankaj Sharma - https://theencryptedone.com
 plugins {
     id "com.android.application" version "8.13.0" apply false
 }

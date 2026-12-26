@@ -1,3 +1,4 @@
+// Originally written by Pankaj Sharma - https://theencryptedone.com
 package app.carweb.launcher;
 
 import android.app.Activity;
