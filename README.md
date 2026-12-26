@@ -10,7 +10,8 @@ Android Auto on phones with Android 15 or newer, and does not need root.
 
 **Contents:** [Quick facts](#quick-facts) · [Features](#features) · [Install](#how-to-install-car-web) ·
 [Video sites](#which-video-sites-work) · [FAQ](#faq) · [Troubleshooting](#troubleshooting) ·
-[Privacy](#privacy) · [Build](#build-from-source) · [Licence](#licence)
+[Privacy](#privacy) · [Build](#build-from-source) · [Author](#author) ·
+[Licence](#licence)
 
 ## Quick facts
 
@@ -142,9 +143,24 @@ key to the project.
 | `app/src/main/assets/home.html` | Tile page and default tiles |
 | `app/src/main/assets/desktop.html` | Desktop sites page |
 
+## Author
+
+Built by **Pankaj Sharma** · [theencryptedone.com](https://theencryptedone.com)
+
 ## Licence
 
-[Apache License 2.0](LICENSE). The software comes without any warranty.
+Copyright 2026 Pankaj Sharma. Released under the [Apache License 2.0](LICENSE).
+The software comes without any warranty.
+
+You may use, change and share Car Web, including in your own projects. If you share it or a modified
+version, the licence asks you to:
+
+- include a copy of the [LICENSE](LICENSE)
+- keep the copyright and credit lines in the source files
+- pass on the credits in the [NOTICE](NOTICE) file
+- say which files you changed
+
+This is only a summary. The [LICENSE](LICENSE) file has the full terms.
 
 Android and Android Auto are trademarks of Google LLC. Other names belong to their owners and are used
 only to describe what the app works with.
